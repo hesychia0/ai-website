@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detailed CO2 impact breakdown, baseline comparison chart, and real-world equivalents for a logged eco-activity.">
+  <title>Verdant — Activity Impact Breakdown</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/apexcharts.css" rel="stylesheet">
+  <link href="css/verdant-theme.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside id="vSidebar" class="v-sidebar" aria-label="Primary Navigation">
+      <a href="index.html" class="v-brand">
+        <span class="v-brand-mark"><i class="bi bi-tree-fill"></i></span>
+        <span class="v-brand-text">
+          <span class="v-brand-name">Verdant</span>
+          <span class="v-brand-sub">Eco Impact Hub</span>
+        </span>
+      </a>
+
+      <div class="v-nav-label">Workspace</div>
+      <ul class="v-nav">
+        <li><a class="v-nav-link" href="index.html"><i class="bi bi-grid-1x2"></i><span>Overview</span></a></li>
+        <li><a class="v-nav-link active" aria-current="page" href="activities.html"><i class="bi bi-journal-check"></i><span>Eco Activities</span><span class="v-nav-badge">Log</span></a></li>
+        <li><a class="v-nav-link" href="challenges.html"><i class="bi bi-trophy"></i><span>Challenges</span><span class="v-nav-badge">New</span></a></li>
+        <li><a class="v-nav-link" href="profile.html"><i class="bi bi-person-badge"></i><span>Eco Profile</span></a></li>
+        <li><a class="v-nav-link" href="guides.html"><i class="bi bi-compass"></i><span>Guides &amp; Calc</span></a></li>
+      </ul>
+
+      <div class="v-sidebar-footer">
+        <div class="v-nav-label px-0 pt-0">Connect</div>
+        <div class="v-sidebar-socials">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+    </aside>
+    <div id="vSidebarBackdrop" class="v-sidebar-backdrop"></div>
+
+    <div class="v-main-area">
+      <header class="v-topbar">
+        <button id="vMenuToggle" class="v-menu-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <form id="vGlobalSearchForm" class="v-search-wrap" role="search">
+          <i class="bi bi-search"></i>
+          <input id="vGlobalSearchInput" class="v-search-input" type="search" placeholder="Search eco activities..." aria-label="Search activities">
+        </form>
+
+        <div class="v-topbar-actions">
+          <button type="button" class="btn-verdant" data-bs-toggle="modal" data-bs-target="#logActivityModal">
+            <i class="bi bi-plus-circle-fill"></i>
+            <span class="v-log-label">Log Action</span>
+          </button>
+
+          <button type="button" class="v-icon-btn" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">
+            <i data-theme-icon class="bi bi-moon-stars-fill"></i>
+          </button>
+
+          <div class="dropdown">
+            <button class="v-avatar-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="images/eco-avatar.jpg" alt="Profile avatar" class="v-avatar-img">
+              <span class="v-avatar-name">Alex Lind</span>
+              <i class="bi bi-chevron-down" style="font-size:0.72rem;color:var(--v-text-soft);"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end v-dropdown">
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person-badge"></i> Eco Profile &amp; Preferences</a></li>
+              <li><a class="dropdown-item" href="activities.html"><i class="bi bi-journal-check"></i> Eco Activities</a></li>
+              <li><a class="dropdown-item" href="guides.html"><i class="bi bi-compass"></i> Eco Guides</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main id="activityDetailRoot" class="v-content">
+        <nav class="v-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html"><i class="bi bi-house-door me-1"></i>Overview</a>
+          <i class="bi bi-chevron-right" style="font-size:0.68rem;"></i>
+          <a href="activities.html">Eco Activities</a>
+          <i class="bi bi-chevron-right" style="font-size:0.68rem;"></i>
+          <span class="fw-semibold" style="color:var(--v-text);">Activity Breakdown</span>
+        </nav>
+
+        <div class="v-page-header" data-reveal>
+          <div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span id="detailId" class="font-mono-num v-pill v-pill-teal">ACT-1048</span>
+              <span id="detailCategoryPill" class="v-pill v-pill-emerald"><i class="bi bi-bicycle"></i>Transport</span>
+              <span id="detailStatus" class="v-pill v-pill-amber">Verified</span>
+            </div>
+            <h1 id="detailTitle" class="v-page-title">Cycled 14 km coastal commute</h1>
+            <p id="detailDate" class="v-page-subtitle">2026-11-24 · 08:25 AM</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="activities.html" class="btn-verdant-outline"><i class="bi bi-arrow-left"></i> Back to Log</a>
+            <button id="copyDetailLinkBtn" type="button" class="btn-verdant-outline"><i class="bi bi-link-45deg"></i> Copy Link</button>
+            <button id="printDetailBtn" type="button" class="btn-verdant"><i class="bi bi-printer"></i> Print Report</button>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-8 d-flex flex-column gap-4">
+            <!-- Primary Breakdown Card -->
+            <section class="v-card" data-reveal>
+              <div class="row g-4 align-items-center mb-4 pb-4 border-bottom" style="border-color:var(--v-border)!important;">
+                <div class="col-sm-6">
+                  <small class="text-uppercase fw-bold text-soft-v" style="letter-spacing:0.08em;">Net Carbon Avoided</small>
+                  <div id="detailCo2" class="font-display fw-bold mt-1" style="font-size:clamp(2.2rem,4vw,3rem);color:var(--v-primary);line-height:1.05;">-3.4 kg</div>
+                  <span id="detailPoints" class="v-pill v-pill-amber mt-2">+85 Eco Pts</span>
+                </div>
+                <div class="col-sm-6">
+                  <div class="d-flex flex-column gap-2" style="font-size:0.9rem;">
+                    <div><strong class="text-soft-v me-2">Location:</strong><span id="detailLocation">Tallinn Waterfront Trail</span></div>
+                    <div><strong class="text-soft-v me-2">Swap Method:</strong><span id="detailMethod">Replaced solo petrol car trip with commuter bike</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <h5 class="v-card-title mb-2">Conventional vs. Eco Choice Comparison</h5>
+              <p class="mb-3" style="font-size:0.88rem;">Visual comparison between a standard high-emission alternative and your recorded action.</p>
+              <div id="detailCompareChart"></div>
+
+              <div class="mt-4 pt-4 border-top" style="border-color:var(--v-border)!important;">
+                <h6 class="mb-2">Activity Notes</h6>
+                <p id="detailNotes" class="mb-0"></p>
+              </div>
+            </section>
+
+            <!-- Real-World Equivalents -->
+            <section class="row g-3" data-reveal>
+              <div class="col-md-4">
+                <div class="kpi-tile">
+                  <span class="kpi-icon v-pill-emerald"><i class="bi bi-car-front-fill"></i></span>
+                  <div id="eqCarKm" class="kpi-value">16.2 km</div>
+                  <div class="kpi-label">Petrol Car Driving Avoided</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="kpi-tile">
+                  <span class="kpi-icon v-pill-amber"><i class="bi bi-phone-fill"></i></span>
+                  <div id="eqPhoneCharges" class="kpi-value">411</div>
+                  <div class="kpi-label">Smartphone Charges Offset</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="kpi-tile">
+                  <span class="kpi-icon v-pill-teal"><i class="bi bi-lightbulb-fill"></i></span>
+                  <div id="eqLedHours" class="kpi-value">714 hrs</div>
+                  <div class="kpi-label">LED Home Lighting Saved</div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-lg-4 d-flex flex-column gap-4">
+            <section class="v-card" data-reveal>
+              <div class="v-card-header">
+                <h5 class="v-card-title">Switch Activity</h5>
+                <small class="text-soft-v">Recent log</small>
+              </div>
+              <div id="detailSiblingList" class="d-flex flex-column gap-1"></div>
+            </section>
+
+            <section class="v-card" style="background:linear-gradient(145deg,#0d2b21,#194d3b);color:#ffffff;" data-reveal>
+              <h5 class="text-white mb-2">Want a bigger impact?</h5>
+              <p style="color:rgba(232,245,238,0.82);font-size:0.88rem;" class="mb-3">
+                Turn one-off eco actions into monthly challenges and track your consistency with progress rings.
+              </p>
+              <a href="challenges.html" class="btn-accent w-100">View Monthly Challenges <i class="bi bi-arrow-right"></i></a>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="v-footer">
+        <div>
+          <strong>Verdant</strong> · Personal Sustainability Hub · Adapted from
+          <a href="https://www.tooplate.com/view/2135-mini-finance" target="_blank" rel="noopener noreferrer">Tooplate 2135 Mini Finance</a>
+        </div>
+        <div class="v-footer-links">
+          <a href="index.html">Overview</a>
+          <a href="activities.html">Activities</a>
+          <a href="challenges.html">Challenges</a>
+          <a href="profile.html">Profile</a>
+          <a href="guides.html">Guides</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Shared Modal -->
+  <div class="modal fade" id="logActivityModal" tabindex="-1" aria-labelledby="logActivityModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title font-display" id="logActivityModalLabel"><i class="bi bi-tree-fill me-2" style="color:var(--v-primary);"></i>Log New Eco Action</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="logActivityForm">
+          <div class="modal-body d-flex flex-column gap-3">
+            <div>
+              <label for="logTitle" class="form-label">Activity Title</label>
+              <input id="logTitle" type="text" class="form-control" placeholder="e.g., Cycled 10 km to university" required>
+            </div>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="logCategory" class="form-label">Category</label>
+                <select id="logCategory" class="form-select">
+                  <option value="Transport">Transport</option>
+                  <option value="Food">Food</option>
+                  <option value="Energy">Energy</option>
+                  <option value="Waste">Waste</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="logCo2" class="form-label">Est. CO₂ Saved (kg)</label>
+                <input id="logCo2" type="number" step="0.1" min="0.1" max="500" class="form-control" placeholder="3.5" required>
+              </div>
+            </div>
+            <div>
+              <label for="logLocation" class="form-label">Location</label>
+              <input id="logLocation" type="text" class="form-control" placeholder="e.g., City Bike Path / Home">
+            </div>
+            <div>
+              <label for="logNotes" class="form-label">Notes (Optional)</label>
+              <textarea id="logNotes" class="form-control" rows="2" placeholder="What low-carbon choice did you make?"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-verdant-outline" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-verdant"><i class="bi bi-check2-circle"></i> Save Eco Action</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="scripts/jquery.min.js"></script>
+  <script src="scripts/bootstrap.bundle.min.js"></script>
+  <script src="scripts/apexcharts.min.js"></script>
+  <script src="scripts/verdant-app.js"></script>
+  <script src="scripts/charts.js"></script>
+</body>
+</html>
